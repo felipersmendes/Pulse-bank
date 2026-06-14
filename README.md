@@ -34,9 +34,9 @@ O layout é responsivo e se adapta para dispositivos mobile, tablet e desktop ut
 
 ## 👤 Informações acadêmicas
 
-- **Aluno:** Felipe Rodrigues dos Santos Mendes
+- **Aluno:** Felipe Ramon de Souza Mendes
 - **RM:** 573672
-- **Turma:** 1TDSE
+- **Turma:** 1TDSOE
 - **Curso:** Análise e Desenvolvimento de Sistemas
 - **Instituição:** FIAP ON
 - **Ano:** 2026
