@@ -1,0 +1,246 @@
+/* ===========================================
+   PULSE BANK — style.css
+   Identidade visual customizada
+   Complementa o Tailwind CSS via CDN
+   RM: 573672 | FIAP ON | 1TDSE | 2026
+   =========================================== */
+
+/* ── 1. Variáveis de identidade visual ── */
+:root {
+  /* Paleta principal */
+  --pulse-primary:   #0F8A5F;
+  --pulse-secondary: #16A34A;
+  --pulse-accent:    #065F46;
+  --pulse-ink:       #1F2937;
+  --pulse-soft:      #F8FAFC;
+  --pulse-white:     #FFFFFF;
+  --pulse-danger:    #F43F5E;
+
+  /* Bordas */
+  --radius-card:   1.5rem;    /* rounded-3xl */
+  --radius-medium: 1rem;      /* rounded-2xl */
+  --radius-small:  0.75rem;   /* rounded-xl  */
+  --radius-pill:   9999px;
+
+  /* Sombras — mesmas usadas no tailwind.config do HTML */
+  --shadow-card:  0 1px 2px rgba(15,23,42,0.04), 0 8px 24px rgba(15,23,42,0.06);
+  --shadow-float: 0 12px 40px rgba(6,95,70,0.28);
+
+  /* Tipografia */
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* Transições */
+  --transition-fast:   120ms ease;
+  --transition-base:   180ms ease;
+  --transition-smooth: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── 2. Reset e base ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--pulse-soft);
+  color: var(--pulse-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+}
+
+/* ── 3. Tipografia ── */
+h1 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  margin: 0;
+  line-height: 1.2;
+}
+
+h2 {
+  margin: 0;
+  line-height: 1.3;
+}
+
+p {
+  margin: 0;
+}
+
+/* ── 4. Tabela — estilo Pulse Bank ── */
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+thead th {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #94a3b8;
+  padding-bottom: 0.75rem;
+}
+
+/* Divisória entre linhas da tabela */
+tbody tr {
+  transition: background-color var(--transition-fast);
+}
+
+tbody tr:hover {
+  background-color: rgba(15, 138, 95, 0.03);
+}
+
+/* ── 5. Card hero (saldo) — efeito de brilho extra ── */
+/* O gradiente já vem via Tailwind; aqui adicionamos
+   o brilho de hover e a transição de sombra          */
+section[class*="from-pulse-primary"] {
+  transition: box-shadow var(--transition-smooth);
+}
+
+section[class*="from-pulse-primary"]:hover {
+  box-shadow: 0 20px 60px rgba(6, 95, 70, 0.38);
+}
+
+/* ── 6. Cards brancos — hover suave ── */
+section[class*="bg-white"],
+div[class*="rounded-2xl"][class*="bg-white"] {
+  transition: box-shadow var(--transition-smooth),
+              transform var(--transition-smooth);
+}
+
+section[class*="bg-white"]:hover,
+div[class*="rounded-2xl"][class*="bg-white"]:hover {
+  box-shadow: 0 4px 28px rgba(15, 23, 42, 0.10);
+  transform: translateY(-2px);
+}
+
+/* ── 7. Botões ── */
+button {
+  font-family: var(--font-sans);
+  cursor: pointer;
+}
+
+/* Botão branco dentro do card hero */
+button[class*="bg-white"][class*="text-pulse-accent"] {
+  transition: opacity var(--transition-base),
+              transform var(--transition-base),
+              box-shadow var(--transition-base);
+}
+
+button[class*="bg-white"][class*="text-pulse-accent"]:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+/* Botão fantasma (Transferir) */
+button[class*="bg-white/15"] {
+  transition: background-color var(--transition-base);
+}
+
+/* Botão de notificação */
+button[aria-label="Notificações"] {
+  transition: color var(--transition-base),
+              box-shadow var(--transition-base);
+}
+
+button[aria-label="Notificações"]:hover {
+  box-shadow: 0 4px 12px rgba(15, 138, 95, 0.18);
+}
+
+/* ── 8. Barra de progresso da meta ── */
+/* O preenchimento já usa style="width:75%";
+   aqui adicionamos a animação de entrada      */
+div[class*="rounded-full"][class*="bg-gradient-to-r"] {
+  animation: progressIn 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes progressIn {
+  from { width: 0% !important; }
+  to   { /* mantém o valor inline do style */ }
+}
+
+/* ── 9. Insights — ícone de check ── */
+svg[class*="text-pulse-primary"] {
+  flex-shrink: 0;
+}
+
+/* ── 10. Avatar ── */
+div[aria-label="Avatar de Felipe"] {
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  user-select: none;
+}
+
+/* ── 11. Badge "Cliente Premium" ── */
+span[class*="bg-pulse-primary/10"] {
+  letter-spacing: 0.02em;
+}
+
+/* ── 12. Rodapé ── */
+footer {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #e2e8f0;
+  text-align: center;
+}
+
+/* ── 13. Responsividade mobile ── */
+@media (max-width: 640px) {
+  /* Saldo com fonte menor em telas pequenas */
+  p[class*="text-4xl"] {
+    font-size: 2rem;
+  }
+
+  /* Cards de resumo com padding reduzido */
+  div[class*="rounded-2xl"][class*="bg-white"][class*="p-5"] {
+    padding: 1rem;
+  }
+
+  /* Tabela scroll horizontal já garantida pelo overflow-x-auto */
+  table {
+    font-size: 0.8rem;
+  }
+
+  /* Ícones de transação ligeiramente menores */
+  span[class*="h-9"][class*="w-9"] {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  /* Header empilhado no mobile */
+  header {
+    gap: 0.75rem;
+  }
+}
+
+@media (max-width: 400px) {
+  h1 {
+    font-size: 1.1rem;
+  }
+
+  p[class*="text-4xl"] {
+    font-size: 1.75rem;
+  }
+}
+
+/* ── 14. Acessibilidade — foco visível ── */
+:focus-visible {
+  outline: 2px solid var(--pulse-primary);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ── 15. Preferência por movimento reduzido ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="bg-[#F8FAFC]">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pulse Bank — Dashboard Financeiro</title>
+  <meta name="description" content="Dashboard financeiro premium da Pulse Bank: saldo, receitas, despesas, investimentos, metas e transações." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pulse: {
+              primary: "#0F8A5F",
+              secondary: "#16A34A",
+              accent: "#065F46",
+              ink: "#1F2937",
+              soft: "#F8FAFC",
+            },
+          },
+          fontFamily: {
+            sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
+          },
+          boxShadow: {
+            card: "0 1px 2px rgba(15,23,42,0.04), 0 8px 24px rgba(15,23,42,0.06)",
+            float: "0 12px 40px rgba(6,95,70,0.28)",
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- CSS customizado separado — identidade visual Pulse Bank (exigido FIAP) -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="min-h-screen bg-pulse-soft font-sans text-pulse-ink antialiased">
+
+  <div class="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8 lg:py-10">
+
+    <!-- HEADER -->
+    <header class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div class="flex items-center gap-3">
+        <!-- Logo mark -->
+        <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-pulse-primary shadow-float">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12h3l2 7 4-16 2 9 2-3h5" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-xl font-extrabold tracking-tight text-pulse-ink">Pulse <span class="text-pulse-primary">Bank</span></h1>
+          <p class="text-xs font-medium text-slate-400">Banking simplificado</p>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between gap-4 sm:justify-end">
+        <div class="text-right">
+          <p class="text-sm font-semibold text-pulse-ink">Olá, Felipe</p>
+          <span class="inline-flex items-center gap-1 rounded-full bg-pulse-primary/10 px-2.5 py-0.5 text-[11px] font-semibold text-pulse-accent">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.39 6.96H22l-6 4.36 2.3 7.04L12 16.6 5.7 20.36 8 13.32l-6-4.36h7.61z"/></svg>
+            Cliente Premium
+          </span>
+        </div>
+
+        <!-- Notification -->
+        <button class="relative flex h-11 w-11 items-center justify-center rounded-2xl border border-slate-200 bg-white text-slate-500 shadow-card transition hover:text-pulse-primary" aria-label="Notificações">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="absolute right-2.5 top-2.5 h-2 w-2 rounded-full bg-pulse-secondary ring-2 ring-white"></span>
+        </button>
+
+        <!-- Avatar -->
+        <div class="flex h-11 w-11 items-center justify-center rounded-full bg-pulse-accent text-sm font-bold text-white shadow-card" aria-label="Avatar de Felipe">FM</div>
+      </div>
+    </header>
+
+    <!-- MAIN GRID -->
+    <main class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-3">
+
+      <!-- SALDO TOTAL (card destaque) -->
+      <section class="lg:col-span-2 relative overflow-hidden rounded-3xl bg-gradient-to-br from-pulse-primary to-pulse-accent p-7 text-white shadow-float">
+        <div class="absolute -right-10 -top-10 h-44 w-44 rounded-full bg-white/10"></div>
+        <div class="absolute -bottom-14 -left-8 h-40 w-40 rounded-full bg-white/5"></div>
+        <div class="relative">
+          <div class="flex items-center justify-between">
+            <p class="text-sm font-medium text-white/80">Saldo Total</p>
+            <span class="rounded-full bg-white/15 px-3 py-1 text-xs font-medium">Conta Pulse</span>
+          </div>
+          <p class="mt-4 text-4xl font-extrabold tracking-tight sm:text-5xl">R$ 12.458,90</p>
+          <div class="mt-3 flex items-center gap-2 text-sm text-white/80">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>Atualizado hoje</span>
+          </div>
+
+          <div class="mt-7 flex flex-wrap gap-3">
+            <button class="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-pulse-accent shadow-sm transition hover:bg-white/90">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Adicionar
+            </button>
+            <button class="inline-flex items-center gap-2 rounded-xl bg-white/15 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-white/25">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              Transferir
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- META FINANCEIRA -->
+      <section class="rounded-3xl border border-slate-100 bg-white p-7 shadow-card">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-semibold text-slate-400">Meta Financeira</h2>
+          <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-pulse-primary/10 text-pulse-primary">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+          </span>
+        </div>
+        <p class="mt-3 text-lg font-bold text-pulse-ink">Notebook para estudos</p>
+        <div class="mt-1 flex items-baseline justify-between text-sm">
+          <span class="font-semibold text-pulse-primary">R$ 3.750,00</span>
+          <span class="text-slate-400">de R$ 5.000,00</span>
+        </div>
+
+        <div class="mt-4 h-3 w-full overflow-hidden rounded-full bg-slate-100">
+          <div class="h-full rounded-full bg-gradient-to-r from-pulse-secondary to-pulse-primary" style="width:75%"></div>
+        </div>
+        <div class="mt-3 flex items-center justify-between">
+          <p class="text-xs text-slate-400">Progresso</p>
+          <p class="text-sm font-bold text-pulse-accent">75%</p>
+        </div>
+      </section>
+
+      <!-- RESUMO FINANCEIRO (4 cards) -->
+      <section class="lg:col-span-3">
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+
+          <!-- Receitas -->
+          <div class="rounded-2xl border border-slate-100 bg-white p-5 shadow-card">
+            <div class="flex items-center justify-between">
+              <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-pulse-primary">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><polyline points="18 13 12 7 6 13"/></svg>
+              </span>
+              <span class="text-xs font-semibold text-pulse-primary">+12%</span>
+            </div>
+            <p class="mt-4 text-sm text-slate-400">Receitas</p>
+            <p class="mt-1 text-xl font-bold text-pulse-ink">R$ 5.320,00</p>
+          </div>
+
+          <!-- Despesas -->
+          <div class="rounded-2xl border border-slate-100 bg-white p-5 shadow-card">
+            <div class="flex items-center justify-between">
+              <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-rose-50 text-rose-500">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="4" x2="12" y2="14"/><polyline points="6 11 12 17 18 11"/></svg>
+              </span>
+              <span class="text-xs font-semibold text-rose-500">-4%</span>
+            </div>
+            <p class="mt-4 text-sm text-slate-400">Despesas</p>
+            <p class="mt-1 text-xl font-bold text-pulse-ink">R$ 2.140,00</p>
+          </div>
+
+          <!-- Investimentos -->
+          <div class="rounded-2xl border border-slate-100 bg-white p-5 shadow-card">
+            <div class="flex items-center justify-between">
+              <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-pulse-accent">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>
+              </span>
+              <span class="text-xs font-semibold text-pulse-primary">+8%</span>
+            </div>
+            <p class="mt-4 text-sm text-slate-400">Investimentos</p>
+            <p class="mt-1 text-xl font-bold text-pulse-ink">R$ 3.800,00</p>
+          </div>
+
+          <!-- Cashback -->
+          <div class="rounded-2xl border border-slate-100 bg-white p-5 shadow-card">
+            <div class="flex items-center justify-between">
+              <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-pulse-secondary">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+              </span>
+              <span class="text-xs font-semibold text-pulse-primary">+2%</span>
+            </div>
+            <p class="mt-4 text-sm text-slate-400">Cashback</p>
+            <p class="mt-1 text-xl font-bold text-pulse-ink">R$ 184,50</p>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ÚLTIMAS TRANSAÇÕES -->
+      <section class="lg:col-span-2 rounded-3xl border border-slate-100 bg-white p-6 shadow-card sm:p-7">
+        <div class="mb-5 flex items-center justify-between">
+          <h2 class="text-base font-bold text-pulse-ink">Últimas Transações</h2>
+          <button class="text-sm font-semibold text-pulse-primary transition hover:text-pulse-accent">Ver todas</button>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full min-w-[420px] text-left">
+            <thead>
+              <tr class="text-xs uppercase tracking-wide text-slate-400">
+                <th class="pb-3 font-semibold">Descrição</th>
+                <th class="pb-3 font-semibold">Tipo</th>
+                <th class="pb-3 text-right font-semibold">Valor</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-sm">
+
+              <tr>
+                <td class="py-3.5">
+                  <div class="flex items-center gap-3">
+                    <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50 text-pulse-primary"><svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span>
+                    <span class="font-semibold text-pulse-ink">Salário</span>
+                  </div>
+                </td>
+                <td class="py-3.5"><span class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-pulse-primary">Entrada</span></td>
+                <td class="py-3.5 text-right font-bold text-pulse-primary">+ R$ 3.200,00</td>
+              </tr>
+
+              <tr>
+                <td class="py-3.5">
+                  <div class="flex items-center gap-3">
+                    <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-50 text-slate-500"><svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></span>
+                    <span class="font-semibold text-pulse-ink">Mercado</span>
+                  </div>
+                </td>
+                <td class="py-3.5"><span class="rounded-full bg-rose-50 px-2.5 py-0.5 text-xs font-semibold text-rose-500">Saída</span></td>
+                <td class="py-3.5 text-right font-bold text-rose-500">- R$ 280,00</td>
+              </tr>
+
+              <tr>
+                <td class="py-3.5">
+                  <div class="flex items-center gap-3">
+                    <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-50 text-slate-500"><svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span>
+                    <span class="font-semibold text-pulse-ink">Netflix</span>
+                  </div>
+                </td>
+                <td class="py-3.5"><span class="rounded-full bg-rose-50 px-2.5 py-0.5 text-xs font-semibold text-rose-500">Saída</span></td>
+                <td class="py-3.5 text-right font-bold text-rose-500">- R$ 39,90</td>
+              </tr>
+
+              <tr>
+                <td class="py-3.5">
+                  <div class="flex items-center gap-3">
+                    <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50 text-pulse-primary"><svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
+                    <span class="font-semibold text-pulse-ink">Freelance</span>
+                  </div>
+                </td>
+                <td class="py-3.5"><span class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-pulse-primary">Entrada</span></td>
+                <td class="py-3.5 text-right font-bold text-pulse-primary">+ R$ 850,00</td>
+              </tr>
+
+              <tr>
+                <td class="py-3.5">
+                  <div class="flex items-center gap-3">
+                    <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-50 text-slate-500"><svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+                    <span class="font-semibold text-pulse-ink">Energia</span>
+                  </div>
+                </td>
+                <td class="py-3.5"><span class="rounded-full bg-rose-50 px-2.5 py-0.5 text-xs font-semibold text-rose-500">Saída</span></td>
+                <td class="py-3.5 text-right font-bold text-rose-500">- R$ 120,00</td>
+              </tr>
+
+              <tr>
+                <td class="py-3.5">
+                  <div class="flex items-center gap-3">
+                    <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-50 text-slate-500"><svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg></span>
+                    <span class="font-semibold text-pulse-ink">Internet</span>
+                  </div>
+                </td>
+                <td class="py-3.5"><span class="rounded-full bg-rose-50 px-2.5 py-0.5 text-xs font-semibold text-rose-500">Saída</span></td>
+                <td class="py-3.5 text-right font-bold text-rose-500">- R$ 99,90</td>
+              </tr>
+
+              <tr>
+                <td class="py-3.5">
+                  <div class="flex items-center gap-3">
+                    <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-50 text-slate-500"><svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></span>
+                    <span class="font-semibold text-pulse-ink">Cartão de Crédito</span>
+                  </div>
+                </td>
+                <td class="py-3.5"><span class="rounded-full bg-rose-50 px-2.5 py-0.5 text-xs font-semibold text-rose-500">Saída</span></td>
+                <td class="py-3.5 text-right font-bold text-rose-500">- R$ 430,00</td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- INSIGHTS FINANCEIROS -->
+      <section class="rounded-3xl border border-slate-100 bg-white p-7 shadow-card">
+        <div class="flex items-center gap-3">
+          <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-pulse-primary/10 text-pulse-primary">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg>
+          </span>
+          <h2 class="text-base font-bold text-pulse-ink">Insights Financeiros</h2>
+        </div>
+
+        <ul class="mt-5 space-y-3 text-sm">
+          <li class="flex items-start gap-3 rounded-2xl bg-pulse-soft p-3.5">
+            <svg xmlns="http://www.w3.org/2000/svg" class="mt-0.5 h-4 w-4 flex-shrink-0 text-pulse-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <span class="text-slate-600">Você economizou <span class="font-semibold text-pulse-ink">18% mais</span> que no mês passado.</span>
+          </li>
+          <li class="flex items-start gap-3 rounded-2xl bg-pulse-soft p-3.5">
+            <svg xmlns="http://www.w3.org/2000/svg" class="mt-0.5 h-4 w-4 flex-shrink-0 text-pulse-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <span class="text-slate-600">Seu orçamento está <span class="font-semibold text-pulse-ink">saudável</span>.</span>
+          </li>
+          <li class="flex items-start gap-3 rounded-2xl bg-pulse-soft p-3.5">
+            <svg xmlns="http://www.w3.org/2000/svg" class="mt-0.5 h-4 w-4 flex-shrink-0 text-pulse-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <span class="text-slate-600">Meta financeira <span class="font-semibold text-pulse-ink">próxima de ser concluída</span>.</span>
+          </li>
+        </ul>
+      </section>
+
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="mt-10 border-t border-slate-200 pt-6 text-center">
+      <p class="text-sm font-semibold text-pulse-ink">Pulse Bank &copy; 2026</p>
+      <p class="text-xs text-slate-400">Dashboard Financeiro Acadêmico</p>
+    </footer>
+
+  </div>
+</body>
+</html>
